@@ -5,84 +5,54 @@
 }
 
 window#waybar {
-  background: rgba(30, 30, 46, 0.0);
-  border-radius: 12px;
+  background: transparent;
+  border-radius: 16px;
   margin: 8px;
-  color: #cdd6f4;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 #workspaces button {
-  padding: 0 10px;
+  padding: 0 12px;
   margin: 4px 4px;
   border-radius: 8px;
-  color: #cdd6f4;
+  color: rgba(255, 255, 255, 0.4);
   background: transparent;
   transition: all 0.2s ease;
 }
 
 #workspaces button.active {
-  background: #89b4fa;
-  color: #1e1e2e;
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 #workspaces button:hover {
-  background: #585b70;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
 }
 
 #custom-day-clock,
 #cpu,
 #memory,
+#custom-gpu,
 #network,
 #pipewire,
-#battery {
-  padding: 0 12px;
+#battery,
+#custom-notifications,
+#custom-pavucontrol {
+  padding: 0 14px;
   margin: 6px 4px;
   border-radius: 10px;
-  background: #313244;
-}
-
-#custom-notifications {
-    padding: 0 12px;
-    margin: 6px 4px;
-    border-radius: 10px;
-    background: #313244;
-    color: #cdd6f4;
-    font-weight: bold;
-    transition: all 0.2s ease;
-}
-
-#custom-notifications:hover {
-    background: #585b70;
-}
-
-#custom-pavucontrol {  
-    padding: 0 12px;
-    margin: 6px 4px;
-    border-radius: 10px;
-    background: #313244;
-    color: #cdd6f4;
-    font-weight: bold;
-    transition: all 0.2s ease;
-}
-
-#custom-pavucontrol:hover {
-    background: #585b70;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 #custom-day-clock {
-  background: #f9e2af;
-  color: #1e1e2e;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
   font-weight: bold;
 }
 
-#battery.warning {
-  color: #f9e2af;
-}
-
-#battery.critical {
-  color: #f38ba8;
-}
-
-#network.disconnected {
-  color: #f38ba8;
-}
+#battery.warning { color: #ffd93d; }
+#battery.critical { color: #ff6b6b; }
+#network.disconnected { color: #ff6b6b; }

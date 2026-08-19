@@ -5,7 +5,7 @@
 
   "modules-left": ["hyprland/workspaces"],
   "modules-center": ["custom/day-clock"],
-  "modules-right": ["cpu", "memory", "network", "pipewire", "battery", "custom/notifications", "custom/pavucontrol"],
+  "modules-right": ["cpu", "memory", "custom/gpu", "network", "pipewire", "battery", "custom/notifications", "custom/pavucontrol"],
 
   "hyprland/workspaces": {
     "format": "{icon}",
@@ -49,11 +49,21 @@
 
   "cpu": {
     "format": "  {usage}%",
-    "interval": 5
+    "interval": 5,
+    "on-click": "kitty -e btop"
   },
 
   "memory": {
-    "format": "󰘚  {}%"
+    "format": "󰘚  {}%",
+    "on-click": "kitty -e btop"
+  },
+
+  "custom/gpu": {
+    "format": "󰩯  {}%",
+    "exec": "cat /sys/class/drm/card1/device/gpu_busy_percent",
+    "interval": 2,
+    "tooltip": false,
+    "on-click": "kitty -e btop"
   },
 
   "network": {
