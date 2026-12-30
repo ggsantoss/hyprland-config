@@ -48,7 +48,8 @@ fi
 typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
 
 # Load Angular CLI autocompletion.
-source <(ng completion script)
+# ng completion travava o shell por >20s a cada terminal; carrega só no 1º uso do ng
+ng() { unfunction ng; source <(command ng completion script 2>/dev/null); command ng "$@"; }
 
 # dotnetup: begin
 if [ -x '/home/gui/.dotnetup/dotnetup' ]; then
