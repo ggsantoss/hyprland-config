@@ -3,7 +3,7 @@
 WALLPAPER_DIR="/home/gui/.config/hypr/config/wallpapers"
 CURRENT_WALLPAPER_FILE="/tmp/current_wallpaper.txt"
 DEFAULT_WALLPAPER_FILE="/home/gui/.config/hypr/config/default_wallpaper.txt"
-THUMBNAIL_DIR="/tmp/wofi_wallpaper_thumbs"
+THUMBNAIL_DIR="/tmp/wofi_wallpaper_thumbs_v2"
 DEBUG_LOG="/tmp/wallpaper_debug.log"
 
 if [[ ! -s "$DEFAULT_WALLPAPER_FILE" ]]; then
@@ -11,7 +11,8 @@ if [[ ! -s "$DEFAULT_WALLPAPER_FILE" ]]; then
 fi
 DEFAULT_WALLPAPER=$(cat "$DEFAULT_WALLPAPER_FILE")
 
-WOFI_APPS_CONFIG="$HOME/.config/wofi/wofi_apps.conf"
+WOFI_APPS_CONFIG="$HOME/.config/wofi/wofi_menu.conf"
+WOFI_WALLPAPER_CONFIG="$HOME/.config/wofi/wofi_wallpapers.conf"
 WOFI_APPS_STYLE="$HOME/.config/wofi/apps_style.css"
 WOFI_WALLPAPER_STYLE="$HOME/.config/wofi/wallpapers_style.css"
 
@@ -55,14 +56,14 @@ create_thumbnail() {
     if [[ "$input_file" =~ \.(mp4|webm|mkv)$ ]]; then
         if command -v ffmpeg >/dev/null 2>&1; then
             ffmpeg -ss 00:00:03 -i "$input_file" \
-                -vf "scale=120:80:force_original_aspect_ratio=increase,crop=120:80" \
+                -vf "scale=320:180:force_original_aspect_ratio=increase,crop=320:180" \
                 -vframes 1 -y "$output_file" -loglevel error 2>>"$DEBUG_LOG"
             [[ -f "$output_file" && -s "$output_file" ]] && return 0
         fi
     fi
 
     if command -v convert >/dev/null 2>&1; then
-        convert "$input_file[0]" -resize 120x80^ -gravity center -extent 120x80 "$output_file" 2>>"$DEBUG_LOG"
+        convert "$input_file[0]" -resize 320x180^ -gravity center -extent 320x180 "$output_file" 2>>"$DEBUG_LOG"
         [[ -f "$output_file" && -s "$output_file" ]] && return 0
     fi
 
@@ -107,9 +108,8 @@ show_wallpaper_menu() {
     selected=$(printf "%b" "$menu_input" | wofi \
         --dmenu \
         --prompt "Selecione o Wallpaper" \
-        --allow-images \
         --insensitive \
-        --define image_size=120 \
+        -c "$WOFI_WALLPAPER_CONFIG" \
         -s "$WOFI_WALLPAPER_STYLE" \
         2>>"$DEBUG_LOG")
 
@@ -145,37 +145,54 @@ show_wallpaper_menu() {
     fi
 }
 
+if [[ "$1" == "next" || "$1" == "prev" ]]; then
+    wallpapers_list=("${(@f)$(list_wallpapers)}")
+    (( ${#wallpapers_list[@]} )) || exit 0
+    current=$(cat "$CURRENT_WALLPAPER_FILE" 2>/dev/null)
+    idx=${wallpapers_list[(i)$current]}; (( idx > ${#wallpapers_list[@]} )) && idx=1
+    [[ "$1" == "next" ]] && idx=$(( idx % ${#wallpapers_list[@]} + 1 )) || idx=$(( (idx + ${#wallpapers_list[@]} - 2) % ${#wallpapers_list[@]} + 1 ))
+    kill_wallpaper; sleep 0.3
+    start_wallpaper "${wallpapers_list[$idx]}"
+    [[ "$2" == "quiet" ]] || notify-send -h string:x-dunst-stack-tag:wall -t 1500 "Wallpaper" "$(basename "${wallpapers_list[$idx]%%.*}")"
+    exit 0
+fi
+
+if [[ "$1" == "select" ]]; then
+    show_wallpaper_menu
+    exit 0
+fi
+
 if [[ "$1" == "menu" ]]; then
     current=$(cat "$CURRENT_WALLPAPER_FILE" 2>/dev/null || echo "")
     current_name=$(basename "$current" 2>/dev/null || echo "Nenhum")
 
     menu_options=(
-        "Reiniciar"
-        "Parar"
-        "Iniciar"
-        "Alternar"
-        "Trocar Wallpaper"
-        "Aleatório"
-        "Próximo"
+        "󰑓  Reiniciar"
+        "󰓛  Parar"
+        "󰐊  Iniciar"
+        "󰔡  Alternar"
+        "󰋩  Trocar Wallpaper"
+        "󰒝  Aleatório"
+        "󰒭  Próximo"
     )
 
-    choice=$(printf "%s\n" "${menu_options[@]}" | wofi -C "$WOFI_APPS_CONFIG" -s "$WOFI_APPS_STYLE" --dmenu --prompt "Wallpaper: $current_name" -i)
+    choice=$(printf "%s\n" "${menu_options[@]}" | wofi -c "$WOFI_APPS_CONFIG" -s "$WOFI_APPS_STYLE" --dmenu --prompt "${current_name%%.*}" -i)
 
     case "$choice" in
-        "Reiniciar")
+        *"Reiniciar")
             kill_wallpaper; sleep 0.3
             [[ -f "$CURRENT_WALLPAPER_FILE" ]] && start_wallpaper "$(cat "$CURRENT_WALLPAPER_FILE")" || start_wallpaper
             notify-send "Wallpaper" "Reiniciado!"
             ;;
-        "Parar")
+        *"Parar")
             kill_wallpaper
             notify-send "Wallpaper" "Parado!"
             ;;
-        "Iniciar")
+        *"Iniciar")
             [[ -f "$CURRENT_WALLPAPER_FILE" ]] && start_wallpaper "$(cat "$CURRENT_WALLPAPER_FILE")" || start_wallpaper
             notify-send "Wallpaper" "Iniciado!"
             ;;
-        "Alternar")
+        *"Alternar")
             if is_running; then
                 kill_wallpaper
                 notify-send "Wallpaper" "Parado!"
@@ -184,10 +201,10 @@ if [[ "$1" == "menu" ]]; then
                 notify-send "Wallpaper" "Iniciado!"
             fi
             ;;
-        "Trocar Wallpaper")
+        *"Trocar Wallpaper")
             show_wallpaper_menu
             ;;
-        "Aleatório")
+        *"Aleatório")
             wallpapers_list=()
             while IFS= read -r line; do [[ -n "$line" ]] && wallpapers_list+=("$line"); done < <(list_wallpapers)
             if [[ ${#wallpapers_list[@]} -gt 0 ]]; then
@@ -197,7 +214,7 @@ if [[ "$1" == "menu" ]]; then
                 notify-send "Wallpaper" "Aleatório: $(basename "$random_wallpaper")"
             fi
             ;;
-        "Próximo")
+        *"Próximo")
             wallpapers_list=()
             while IFS= read -r line; do [[ -n "$line" ]] && wallpapers_list+=("$line"); done < <(list_wallpapers)
             if [[ ${#wallpapers_list[@]} -gt 0 ]]; then
