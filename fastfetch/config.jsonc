@@ -2,24 +2,15 @@
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
     "logo": {
         "source": "~/.config/fastfetch/ascii/current.txt",
-        "padding": {
-            "top": 2,
-            "right": 10,
-            "left": 4
-        },
-        "width": 20,
-        "height": 8,
-        "color": {
-            "1": "213",
-            "2": "117",
-            "3": "226"
-        }
+        "type": "file",
+        "padding": { "top": 1, "left": 2, "right": 4 },
+        "color": { "1": "38;2;143;160;136", "2": "38;2;143;160;136", "3": "38;2;154;154;154" }
     },
     "display": {
         "separator": " → ",
         "color": {
-            "keys": "246",
-            "title": "32"
+            "keys": "38;2;154;154;154",
+            "title": "38;2;143;160;136"
         }
     },
     "modules": [
