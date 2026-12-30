@@ -1,149 +1,43 @@
-* {
-    font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
-}
+/* Catppuccin Mocha */
+* { font-family: "JetBrainsMono Nerd Font", monospace; }
 
 window {
-    margin: 0px;
-    padding: 24px;
-    border-radius: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(8, 8, 12, 0.92);
-    backdrop-filter: blur(40px);
-    -gtk-backdrop-filter: blur(40px);
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  margin: 0;
+  padding: 0;
+  border: 2px solid #8fa088;
+  border-radius: 20px;
+  background: rgba(20, 20, 20, 0.88);
 }
 
-#outer-box {
-    margin: 0px;
-    padding: 12px;
-    border-radius: 16px;
-    background: transparent;
-}
+#outer-box { margin: 0; padding: 16px; background: transparent; }
 
 #input {
-    margin: 0 0 16px 0;
-    padding: 14px 18px;
-    border-radius: 12px;
-    border: 2px solid rgba(255, 255, 255, 0.08);
-    background: rgba(255, 255, 255, 0.04);
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 500;
-    caret-color: #ffffff;
+  margin: 0 0 12px 0;
+  padding: 12px 16px;
+  border: 1px solid #2e2e2e;
+  border-radius: 12px;
+  background: rgba(31, 31, 31, 0.8);
+  color: #e6e6e6;
+  font-size: 15px;
+  caret-color: #8fa088;
 }
+#input:focus { border-color: #8fa088; box-shadow: none; }
 
-#input:focus {
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
-    outline: none;
-}
-
-#input::placeholder {
-    color: rgba(255, 255, 255, 0.3);
-}
-
-#inner-box {
-    margin: 4px 0px;
-    padding: 4px;
-    border: none;
-    background: transparent;
-}
+#inner-box, #scroll { margin: 0; padding: 0; border: none; background: transparent; }
 
 #entry {
-    padding: 12px 14px;
-    margin: 4px 0px;
-    border-radius: 10px;
-    background: transparent;
-    border: 1px solid transparent;
-    transition: all 0.15s ease;
+  padding: 10px 12px;
+  margin: 3px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
 }
-
-#entry:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.06);
-}
-
-#entry:first-child {
-    background: rgba(255, 50, 50, 0.08);
-    border: 1px solid rgba(255, 50, 50, 0.15);
-}
-
-#entry:first-child #text {
-    color: #ff6b6b;
-    font-weight: 600;
-}
-
-#entry:first-child:hover {
-    background: rgba(255, 50, 50, 0.12);
-    border-color: rgba(255, 50, 50, 0.2);
-}
-
-#entry:first-child:selected {
-    background: rgba(255, 50, 50, 0.2);
-    border: 1px solid rgba(255, 50, 50, 0.3);
-    box-shadow: 0 2px 12px rgba(255, 50, 50, 0.1);
-}
-
-#entry:first-child:selected #text {
-    color: #ff6b6b;
-    font-weight: 700;
-}
-
+#entry:hover { background: rgba(46, 46, 46, 0.5); }
 #entry:selected {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  background: rgba(143, 160, 136, 0.18);
+  border: 1px solid #8fa088;
 }
 
-#entry:selected #text {
-    color: #ffffff;
-    font-weight: 600;
-}
-
-#text {
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 14px;
-    font-weight: 400;
-}
-
-#text:selected {
-    color: #ffffff;
-    font-weight: 600;
-}
-
-#scrollbar {
-    margin: 4px 0px;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 6px;
-    min-width: 4px;
-}
-
-#scrollbar slider {
-    background: rgba(255, 255, 255, 0.3);
-    border-radius: 6px;
-    min-width: 4px;
-}
-
-#scrollbar slider:hover {
-    background: rgba(255, 255, 255, 0.5);
-}
-
-#scrollbar trough {
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 6px;
-}
-#entry {
-    animation: fadeIn 0.2s ease;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-6px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+#text { color: #e6e6e6; font-size: 13px; }
+#entry:selected #text { color: #8fa088; font-weight: bold; }
+#entry image { margin-right: 10px; }

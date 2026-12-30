@@ -1,27 +1,45 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 38,
-  "spacing": 4,
-  "margin-top": 6,
-  "margin-left": 12,
-  "margin-right": 12,
+  "height": 26,
+  "spacing": 3,
+  "margin-top": 3,
+  "margin-left": 6,
+  "margin-right": 6,
 
   "modules-left": ["hyprland/workspaces", "hyprland/window"],
-  "modules-center": ["custom/day-clock"],
-  "modules-right": ["cpu", "memory", "custom/gpu", "network", "pulseaudio", "battery", "custom/notifications", "custom/pavucontrol", "tray"],
+  "modules-center": ["mpris", "custom/day-clock"],
+  "modules-right": ["cpu", "memory", "custom/gpu", "hyprland/language", "network", "pulseaudio", "battery", "custom/notifications", "custom/keys", "tray"],
+
 
   "hyprland/workspaces": {
+    "format": "{id}",
+    "persistent-workspaces": { "*": 5 },
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'"
+  },
+
+  "hyprland/language": {
+    "format": "󰌌  {short}",
+    "on-click": "~/.config/hypr/scripts/keyboardswitch.sh"
+  },
+
+  "mpris": {
+    "format": "{player_icon}  {title} — {artist}",
+    "format-paused": "{status_icon}  {title}",
+    "player-icons": { "default": "󰎆" },
+    "status-icons": { "paused": "󰏤" },
+    "max-length": 44,
+    "ignored-players": ["firefox"]
+  },
+
+  "wlr/taskbar": {
     "format": "{icon}",
-    "format-icons": {
-      "1": "",
-      "2": "",
-      "3": "",
-      "4": "",
-      "5": "",
-      "active": "",
-      "default": ""
-    }
+    "icon-size": 16,
+    "tooltip-format": "{title}",
+    "all-outputs": false,
+    "on-click": "activate",
+    "on-click-middle": "close"
   },
 
   "hyprland/window": {
@@ -31,34 +49,33 @@
   },
 
   "tray": {
-    "icon-size": 16,
+    "icon-size": 14,
     "spacing": 8
   },
 
   "custom/notifications": {
-    "format": "  {}",
-    "exec": "dunstctl history | jq -r '.data[][] | .summary.data' | head -n 1 || echo 'Sem notificações'",
-    "interval": 5,
+    "format": "󰂚  {}",
+    "return-type": "json",
+    "exec": "~/.config/waybar/notif-count.sh",
+    "interval": 3,
     "tooltip": true,
-    "on-click": "~/.config/Scripts/notification/noti.sh"
+    "on-click": "~/.config/Scripts/notification/noti.sh",
+    "on-click-right": "dunstctl history-clear"
   },
 
-  "custom/pavucontrol": {
-      "format": "  {}",
-      "exec": "SECOND=$(pactl list sinks short | awk 'NR==2 {print $2}'); pactl get-sink-volume \"$SECOND\" | awk '{print $5}' | head -n1 | sed 's/%//'",
-      "interval": 1,
-      "tooltip": true,
-      "on-scroll-up": "SECOND=$(pactl list sinks short | awk 'NR==2 {print $2}'); pactl set-sink-volume \"$SECOND\" +5%",
-      "on-scroll-down": "SECOND=$(pactl list sinks short | awk 'NR==2 {print $2}'); pactl set-sink-volume \"$SECOND\" -5%",
-      "on-click": "pavucontrol" 
+  "custom/keys": {
+    "format": "󰥻",
+    "tooltip-format": "Atalhos (SUPER + /)",
+    "tooltip": false,
+    "on-click": "pkill -f 'wofi.*Atalhos' || ~/.config/hypr/scripts/keybinds_hint.sh"
   },
 
   "custom/day-clock": {
       "exec": "~/.config/waybar/day-clock.sh",
-      "interval": 60,
-      "format": "  {}",
+      "return-type": "json",
+      "interval": 30,
+      "format": "  {}",
       "tooltip": true,
-      "tooltip-format": "{}",
       "on-click": "~/.config/waybar/toggle-cal.sh"
   },
 
@@ -75,9 +92,9 @@
 
   "custom/gpu": {
     "format": "󰩯  {}%",
-    "exec": "cat /sys/class/drm/card1/device/gpu_busy_percent",
+    "exec": "~/.config/waybar/temps.sh",
+    "return-type": "json",
     "interval": 2,
-    "tooltip": false,
     "on-click": "kitty -e btop"
   },
 
@@ -91,6 +108,8 @@
   "pulseaudio": {
     "format": "{icon}  {volume}%",
     "format-muted": "󰝟  Muted",
+    "scroll-step": 5,
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "on-click": "pavucontrol",
     "format-icons": {
       "default": ["", "", ""]

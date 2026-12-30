@@ -4,13 +4,13 @@
 @define-color line    #2e2e2e;
 @define-color text    #e6e6e6;
 @define-color subtext #9a9a9a;
-@define-color accent  #c6a0f6;
+@define-color accent  #8fa088;
 @define-color red     #f38ba8;
 @define-color yellow  #f9e2af;
 
 * {
   font-family: "JetBrainsMono Nerd Font", "Noto Sans Symbols2", "Noto Color Emoji";
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   min-height: 0;
   border: none;
@@ -22,21 +22,21 @@ tooltip { background: alpha(@base, 0.95); border: 1px solid @line; border-radius
 tooltip label { color: @text; }
 
 #workspaces, #window, #custom-day-clock,
-#cpu, #memory, #custom-gpu, #network, #pulseaudio, #battery,
-#custom-notifications, #custom-pavucontrol, #tray {
+#language, #mpris, #cpu, #memory, #custom-gpu, #network, #pulseaudio, #battery,
+#custom-notifications, #custom-keys, #tray {
   background: alpha(@base, 0.85);
   border: 1px solid @line;
-  border-radius: 10px;
-  padding: 0 12px;
-  margin: 2px 0;
+  border-radius: 8px;
+  padding: 0 9px;
+  margin: 0;
   color: @text;
 }
 
 #workspaces { padding: 0 4px; }
 #workspaces button {
-  padding: 0 8px;
-  margin: 4px 2px;
-  border-radius: 7px;
+  padding: 0 6px;
+  margin: 2px 1px;
+  border-radius: 6px;
   color: @subtext;
   background: transparent;
   transition: all 0.15s ease;
@@ -55,6 +55,16 @@ window#waybar.empty #window { background: transparent; border-color: transparent
 #pulseaudio.muted { color: @subtext; }
 
 #cpu:hover, #memory:hover, #custom-gpu:hover, #network:hover, #pulseaudio:hover,
-#custom-notifications:hover, #custom-pavucontrol:hover, #tray:hover {
+#custom-notifications:hover, #custom-keys:hover, #tray:hover {
   border-color: @accent;
 }
+
+#mpris { color: @accent; }
+#mpris.paused { color: @subtext; }
+#custom-notifications.none { color: @subtext; }
+#custom-notifications.has { color: @accent; }
+
+#taskbar { background: transparent; padding: 0; }
+#taskbar button { padding: 0 6px; margin: 2px 1px; border-radius: 8px; background: alpha(@text, 0.06); border: none; }
+#taskbar button.active { background: alpha(@accent, 0.30); }
+#taskbar button:hover { background: alpha(@text, 0.14); }

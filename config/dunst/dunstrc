@@ -31,7 +31,7 @@
 [urgency_normal]
     background = "#141414"
     foreground = "#e6e6e6"
-    frame_color = "#c6a0f6"
+    frame_color = "#8fa088"
     timeout = 10
 
 [urgency_critical]
