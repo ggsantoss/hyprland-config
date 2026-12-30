@@ -2,9 +2,9 @@
 
 Configuração modular do **Hyprland** utilizando **Lua**, compatível com **Hyprland 0.55+**.
 
-## Visual (Catppuccin Mocha)
+## Visual (neutro escuro + acento violeta)
 
-Tema unificado em todo o desktop, com acento mauve → blue:
+Tema unificado em todo o desktop, com acento violeta:
 
 | Componente | Arquivo | O que tem |
 | --- | --- | --- |
