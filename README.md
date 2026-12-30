@@ -2,6 +2,28 @@
 
 Configuração modular do **Hyprland** utilizando **Lua**, compatível com **Hyprland 0.55+**.
 
+## Visual (Catppuccin Mocha)
+
+Tema unificado em todo o desktop, com acento mauve → blue:
+
+| Componente | Arquivo | O que tem |
+| --- | --- | --- |
+| Hyprland | `config/settings.lua` | gaps, cantos arredondados, blur, sombras, animações com curva *overshoot*, dim nas janelas inativas, blur nas layers |
+| Waybar | `config/waybar/` | barra flutuante com módulos em "pílulas", relógio em gradiente, janela ativa, tray e volume |
+| Wofi | `config/wofi/` | launcher e histórico do clipboard translúcidos |
+| Dunst | `config/dunst/dunstrc` | notificações com borda por urgência |
+| Kitty | `kitty/kitty.conf` | padding, cursor com trail, abas arredondadas |
+
+> Os atalhos (`config/keybindings/`) não foram alterados.
+
+Para aplicar fora do `~/.config/hypr`: copie `config/waybar`, `config/wofi` e `config/dunst`
+para `~/.config/waybar`, `~/.config/wofi` e `~/.config/dunst`, e `kitty/` para `~/.config/kitty`.
+
+Os wallpapers em vídeo (`*.mp4`) são pesados e ficam fora do git (veja `.gitignore`);
+coloque os seus em `config/wallpapers/`.
+
+---
+
 ## Estrutura
 
 ```text

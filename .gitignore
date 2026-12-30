@@ -38,3 +38,6 @@ __pycache__/
 # Backup automático
 *.bak
 *.old
+# Wallpapers em vídeo (pesados) ficam fora do git
+config/wallpapers/
+*.mp4
